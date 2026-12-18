@@ -16,6 +16,7 @@
 |6|18/12 13h47|2|petite fonction qui applique la remise a un sous-total avec l'arrondissement|28e5dd5||
 |7|18/12 14h02 | 2 | fonction qui calcul le taxe selon le nbr d'enfant et adulte et calcul de l'acompte arrondi | 20c31a2||
 |8|18/12 14h06|2|fonction principale calculer() generee par l'IA|ee6fa79|||
+|9|18/12 15h20|3|Creation de la fonction mere reserver() sous transaction | df7537a |  | |
 
 
 
