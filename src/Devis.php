@@ -69,6 +69,10 @@ final class Devis
         return ['fidélité', $pctFidelite];
     }
 
+     public function montantRemise(int $sousTotal, int $pourcentage): int
+    {
+        return intdiv($sousTotal * $pourcentage + 50, 100);
+    }
     
 
 
