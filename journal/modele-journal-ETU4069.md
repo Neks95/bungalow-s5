@@ -18,7 +18,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | N° | Date et heure | Niveau | Tâche réalisée | Hash du commit | Jeu d'essai vérifié | Remarque |
 |---|---|---|---|---|---|---|
 | 0 | *(exemple)* 18/12 10h50 | 1 | Contrôle de capacité (R3) | `a1b2c3d` | Vanille 2/5 : refus | Oubli de l'arrondi supérieur, corrigé |
-| 1 | | | | | | |
+| 1 | 18/12/2026 11:46| 1 |Validation des dates (R1) | fb35963 | | |
 | 2 | | | | | | |
 | 3 | | | | | | |
 
@@ -27,7 +27,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 À la fin de chaque niveau, relisez le code de votre binôme et notez ici une remarque.
 
 | Niveau | Hash relu | Remarque faite à l'autre | Suite donnée (hash) |
-|---|---|---|---|
+|---|---|---|---|fb35963
 | 1 | | | |
 | 2 | | | |
 | 3 | | | |

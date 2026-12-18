@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Bungalows;
@@ -10,10 +11,12 @@ final class ValidationDemande
         return Dates::lire($date) !== null;
     }
 
- 
-     // Remplit $nuits seulement si depart > arrivee.
 
-    public function verifierDates(string $arrivee,string $depart,string $aujourdhui,?int &$nuits): array {$nuits = null;
+    // Remplit $nuits seulement si depart > arrivee.
+
+    public function verifierDates(string $arrivee, string $depart, string $aujourdhui, ?int &$nuits): array
+    {
+        $nuits = null;
 
         if (!$this->dateValide($arrivee)) {
             return ["Date d'arrivee invalide (format AAAA-MM-JJ attendu)."];
@@ -41,7 +44,24 @@ final class ValidationDemande
         return $erreurs;
     }
 
-    /** Interface commune : même signature que celle convenue avec ton binôme. */
+    public function verifierCapacite(int $adultes, int $enfants, int $capacite): array
+    {
+
+        $erreurs = [];
+        $places = $adultes + intdiv($enfants + 1, 2); // 2 enfants = 1 place, 3 = 2 places
+
+        if ($places > $capacite) {
+            $erreurs[] = "Capacite depassée : {$places} place(s) demandée(s) pour {$capacite}.";
+        }
+
+        if ($adultes < 1) {
+            $erreurs[] = "Il faut au moins un adulte.";
+        }
+
+        return $erreurs;
+    }
+
+
     public function valider(array $saisie, string $aujourdhui, array $bungalow): array
     {
         $arrivee = (string) ($saisie['arrivee'] ?? '');
@@ -49,7 +69,5 @@ final class ValidationDemande
 
         $nuits = null;
         return $this->verifierDates($arrivee, $depart, $aujourdhui, $nuits);
-        // R3/R4 (A2) viendront s'ajouter ici ensuite.
-        // $bungalow est volontairement inutilisé pour l'instant.
     }
 }
