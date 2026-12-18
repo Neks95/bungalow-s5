@@ -1,8 +1,8 @@
 # Journal de bord individuel
 
-**Nom et prénom :** NOM Prénom
-**Numéro étudiant :** ETU0000
-**Binôme avec :** NOM Prénom (ETU0000)
+**Nom et prénom :** RAHAINGOSON Ambina Tiky Hasimbola
+**Numéro étudiant :** ETU004069
+**Binôme avec :** RAKOTOMANGA Nekena (ETU004092)
 
 ## Mode d'emploi
 
