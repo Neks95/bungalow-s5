@@ -57,6 +57,18 @@ final class Devis
         return 0;
     }
 
+     public function choisirRemise(int $pctLongueDuree, int $pctFidelite): array
+    {
+        if ($pctLongueDuree <= 0 && $pctFidelite <= 0) {
+            return ['aucune', 0];
+        }
+        if ($pctLongueDuree >= $pctFidelite) {
+            return ['longue durée', $pctLongueDuree];
+        }
+
+        return ['fidélité', $pctFidelite];
+    }
+
     
 
 
