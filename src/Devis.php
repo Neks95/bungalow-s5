@@ -75,7 +75,6 @@ final class Devis
         $requete->bindValue(':aujourdhui', $aujourdhui, PDO::PARAM_STR);
         $requete->bindValue(':email', strtoupper(trim($email)), PDO::PARAM_STR);
         $requete->execute();
-
         return (int) $requete->fetchColumn();
     }
 
