@@ -61,13 +61,51 @@ final class ValidationDemande
         return $erreurs;
     }
 
+    // Verifie la duree du sejour
+    public function verifierDureeEtAdultes(?int $nuits): array
+    {
+        $erreurs = [];
+
+        if ($nuits !== null && $nuits > 30) {
+            // $nuits === null quand depart <= arrivee : pas de refus "duree" dans ce cas.
+            $erreurs[] = "Le sejour ne peut pas depasser 30 nuits.";
+        }
+
+        return $erreurs;
+    }
+
+    // Lit un entier depuis la saisie ; 0 si absent ou non entier. 
+    private function entier(array $saisie, string $cle): int
+    {
+        $v = $saisie[$cle] ?? 0;
+        if (is_int($v)) {
+            return $v;
+        }
+        if (is_string($v) && preg_match('/^-?\d+$/', trim($v))) {
+            return (int) trim($v);
+        }
+        return 0; 
+    }
 
     public function valider(array $saisie, string $aujourdhui, array $bungalow): array
     {
         $arrivee = (string) ($saisie['arrivee'] ?? '');
         $depart  = (string) ($saisie['depart'] ?? '');
+        $adultes = $this->entier($saisie, 'adultes');
+        $enfants = $this->entier($saisie, 'enfants');
+
+        if (!$this->dateValide($arrivee) || !$this->dateValide($depart) || !$this->dateValide($aujourdhui)) {
+            $nuits = null;
+            return $this->verifierDates($arrivee, $depart, $aujourdhui, $nuits);
+        }
 
         $nuits = null;
-        return $this->verifierDates($arrivee, $depart, $aujourdhui, $nuits);
+        $erreurs = $this->verifierDates($arrivee, $depart, $aujourdhui, $nuits);
+
+        return array_merge(
+            $erreurs,
+            $this->verifierDureeEtAdultes($nuits),
+            $this->verifierCapacite($adultes, $enfants, (int) ($bungalow['capacite'] ?? 0))
+        );
     }
 }
