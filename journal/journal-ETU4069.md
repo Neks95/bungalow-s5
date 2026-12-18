@@ -23,7 +23,10 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 3 | 18/12/2026 12:10| 1 | Limitation de la duree du sejour a 30 nuits(R4) | e1d401c | Ylang du 12 decembre 2026 au 18 janvier 2027: refus+erreur: Le sejour ne peut pas depasser 30 nuits. | |
 |4 |18/12/2026  13:30 | 2 | Information des coefficients de saison(R5)| 8a9e5a6 | |
 |5 | 18/12/2026 13:47 | 2 | calcul du tarif nuite avec les coefficients de saison et la majoration week-end(R6)| ea80830 | | | 
-| 6 |18/12/2026 14:05 | 2 | informer la duree minimale du sejour selon le cas et caluculer le prix de chaque nuit dans un sejour| 82bd8de |||
+| 6 |18/12/2026 14:05 | 2 | informer la duree minimale du sejour selon le cas et caluculer le prix de chaque nuit dans un sejour| 82bd8de | | |
+| 7 |18/12/2026 15:23 | 3 | calcul du prix de penalite selon le jour d'annulation et la periode| 18c7b84 | | |
+| 8 |18/12/2026 15:43 | 3 | ajout de la methode qui applique les annulations| ef18bb84 | | |
+
 
 ## Relectures croisées
 
@@ -40,5 +43,5 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | Niveau | Étiquette Git | Hash |
 |---|---|---|
 | 1 | `niveau-1` | |
-| 2 | `niveau-2` | |
+| 2 | `niveau-2` | d104429 |
 | 3 | `niveau-3` | |

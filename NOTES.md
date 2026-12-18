@@ -36,7 +36,10 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 
 | Jours avant l'arrivée | Hors haute saison | Haute saison |
 |---|---|---|
-| | | |
+| 14 ou plus (hors HS) / 28 ou plus (HS) | 0 % | 0 % |
+| 7 à 13 (hors HS) / 14 à 27 (HS) | 30 % | 30 % |
+| 2 à 6 (hors HS) / 4 à 13 (HS) | 70 % | 70 % |
+| 0 ou 1 (hors HS) / 0 à 3 (HS), ou arrivée dépassée | 100 % | 100 % |
 
 ## Réponses aux questions
 
