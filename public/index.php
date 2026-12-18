@@ -8,6 +8,7 @@ require __DIR__ . '/../vendor/autoload.php';
 use Bungalows\Base;
 use Bungalows\ServiceDevis;
 use Bungalows\Annulation;
+use Bungalows\Reservation;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
@@ -86,6 +87,30 @@ Flight::route('POST /annuler/@id', function ($id): void {
     } else {
         page([
             'message' => ['type' => 'erreur', 'texte' => $resultat['erreur']],
+        ]);
+    }
+});
+Flight::route('POST /reserver', function (): void {
+    $saisie = demande();
+    $jour   = jourDuFormulaire();
+    $resultat = (new Reservation(Base::ouvrir()))->reserver($saisie, $jour);
+
+    if ($resultat['ok']) {
+        page([
+            'saisie' => $saisie,
+            'message' => ['type' => 'ok', 'texte' => "Réservation n° {$resultat['id']} enregistrée. Acompte versé : "
+                . number_format($resultat['devis']['acompte'], 0, ',', ' ') . ' Ar.'],
+        ]);
+    } else {
+        page([
+            'saisie' => $saisie,
+            'resultat' => [
+                'erreurs' => $resultat['erreurs'],
+                'lignes' => [],
+                'detail' => [],
+                'reservable' => false,
+            ],
+            'message' => ['type' => 'erreur', 'texte' => 'Réservation refusée.'],
         ]);
     }
 });
