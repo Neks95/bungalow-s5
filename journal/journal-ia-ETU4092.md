@@ -14,10 +14,12 @@
 | 4 | 14h21 | OpenCode mode plan , deepseek V4.1 flash fast | Genere moi un fichier `verif-devis.php` temporaire pour tester rapidement dans le terminal qui se base sur la base actuelle avec des changements sous transactions | | | | |
 |5|15h15| Chat gpt , GPT 5.2 | Comment faire une transcation en php ? | gardee | | | `df7537a`| 
 |6| 15h25 | OpenCode mode plan , deepseek V4.1 flash fast , genere moi la fonction coeur qui va etre appeller par reserver() | gardee | aucun | | `4e3258d` |
-|7| 15h35 | OpenCode mode plan , deepseek V4.1 flash fast , genere moi un php pour prouver l'utilite de la transacation avec verrou lors d'une reservation . | gardee | aucun | | `4e3258d` |
+|7| 15h35 | OpenCode mode plan , deepseek V4.1 flash fast , genere moi un php pour prouver l'utilite de la transacation avec verrou lors d'une reservation . | gardee | aucun | | `02ad1f4` |
+
 ## Bilan personnel
 
-
+Ce projet m'a appris a comprendre le race condition , deux personnes tente d'acceder a un meme chose en meme temps , il y aura une ambiguite
+=> prendre le verrou AVANT de vérifier, et le garder jusqu'à ce que l'écriture soit validée (COMMIT).
 
 ## Déclaration
 
