@@ -15,6 +15,7 @@
 
 | Niveau | Hash relu | Remarque faite à l'autre | Suite donnée (hash) |
 |---|---|---|---|
+|niveau 1|e1d401c | explication de la methode entier()| aucune |
 
 
 ## Étiquettes de fin de niveau posées par moi
