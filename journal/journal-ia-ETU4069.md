@@ -28,8 +28,10 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 ## Bilan personnel (trois à cinq lignes)
 
 1. Un cas où l'IA s'est trompée, et comment vous l'avez repéré : 
+il a mis des regles metiers dans la route, je l'ai repere car il m'a donne le code a mettre dans index.php sans que je ne lui demande pour la route
+
 2. Une chose comprise grâce à elle : 
-3. Une règle (R1 à R15) que vous savez maintenant expliquer sans elle :
+3. Une règle (R1 à R15) que vous savez maintenant expliquer sans elle : R7
 
 ## Déclaration
 
