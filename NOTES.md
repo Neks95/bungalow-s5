@@ -16,6 +16,7 @@
 Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 Classe Disponibilite pour gerer la disponibilite sur [arrive;depart[ , fermeture en une seule requete 
 
+
 ## Cas limites repérés (au moins 5)
 
 | N° | Exigence | Cas limite | Décision prise | Comment vérifié |
