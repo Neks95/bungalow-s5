@@ -21,6 +21,8 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 1 | 18/12/2026 11:46| 1 |Validation des dates (R1) | fb35963 | Ylang du 10 au 10 decembre: refus + erreur:Le depart doit etre strictement apres l'arrivee.| |
 | 2 | 18/12/2026 12:01| 1 | Validation de la capacite du bungalow + controle du nombre adulte(R3)| d3c07aa | Ylang avec 0 adulte: refus + erreur: Il faut au moins un adulte.| |
 | 3 | 18/12/2026 12:10| 1 | Limitation de la duree du sejour a 30 nuits(R4) | e1d401c | Ylang du 12 decembre 2026 au 18 janvier 2027: refus+erreur: Le sejour ne peut pas depasser 30 nuits. | |
+|4 |18/12/2026  13:30 | 2 | Information des coefficients de saison| 8a9e5a6 | |
+|5| | | | | | 
 
 ## Relectures croisées
 

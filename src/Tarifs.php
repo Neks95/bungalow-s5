@@ -25,4 +25,25 @@ final class Tarifs
     {
         return self::coefficientSaison($nuit) === 150;
     }
+
+    public static function estWeekEnd(string $nuit): bool
+    {
+        $date = Dates::lire($nuit);
+        if ($date === null) {
+            return false;
+        }
+
+        // format('N') : 1 = lundi … 5 = vendredi, 6 = samedi, 7 = dimanche
+        $jour = (int) $date->format('N');
+        return $jour === 5 || $jour === 6;
+    }
+
+    //: base × saison % × week-end % / 10 000, arrondi 0,5 vers le haut.
+    public static function prixNuit(string $nuit, int $prixBase): int
+    {
+        $coefSaison  = self::coefficientSaison($nuit);
+        $coefWeekEnd = self::estWeekEnd($nuit) ? 120 : 100;
+
+        return intdiv($prixBase * $coefSaison * $coefWeekEnd + 5000, 10000);
+    }
 }
