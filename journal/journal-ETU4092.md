@@ -17,7 +17,7 @@
 |7|18/12 14h02 | 2 | fonction qui calcul le taxe selon le nbr d'enfant et adulte et calcul de l'acompte arrondi | 20c31a2||
 |8|18/12 14h06|2|fonction principale calculer() generee par l'IA|ee6fa79| ||
 |9|18/12 15h20|3|Creation de la fonction mere reserver() sous transaction | df7537a |  | |
-|10|18/12 16h20 | 3 | completion route /reserver + test + capture d'ecran |
+|10|18/12 16h20 | 3 | completion route /reserver + test + capture d'ecran | 687517a | | |
 
 
 
