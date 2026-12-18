@@ -8,20 +8,19 @@
 
 | N° | Date et heure | Niveau | Tâche réalisée | Hash du commit | Jeu d'essai vérifié | Remarque |
 |---|---|---|---|---|---|---|
-| 1 | 18/12 11h50 | 1 | Validation des dates (R1) | `91d2e6c` | Départ = arrivée : refus | `2027-2-5` acceptée à tort, lecture stricte du format |
+| 1 | 18/12 11h50 | 1 | Disponibilite des bungalows(R2) | `e2b4391` | Sejours de Rakoto (Ylang 10 → 14 janvier) et Rasoa (Ylang 14 → 16 janvier) , Fermeture Vanille : 2027-03-01, 2027-03-08,Bungalow inexistant (999) , update une reservation en annule |  |
 
 
 ## Relectures croisées
 
 | Niveau | Hash relu | Remarque faite à l'autre | Suite donnée (hash) |
 |---|---|---|---|
-| 1 | `b73c0d8` | La requête compte deux fois les fermetures qui touchent une réservation | `7d8e3f4` |
-| 2 | `3b5a8f1` | Le pourcentage de fidélité est écrit en dur à deux endroits | `f6e07c3` |
+
 
 ## Étiquettes de fin de niveau posées par moi
 
 | Niveau | Étiquette Git | Hash |
 |---|---|---|
-| 1 | `niveau-1` | `2a6b9c0` |
+| 1 | `` | `` |
 | 2 | | |
 | 3 | | |
