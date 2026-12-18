@@ -9,7 +9,7 @@
 |---|---|---|
 | 1 |R1,R3,R4|R2|
 | 2 | R5,R6,R7|R8 a R12 |
-| 3 | | |
+| 3 | R13,R14 | R15 |
 
 ## Architecture choisie
 
@@ -84,4 +84,8 @@ Avec `BEGIN IMMEDIATE`, la transaction prend le verrou d'ecriture des le debut. 
 
 ## Bogue le plus instructif
 
-Cinq lignes : le symptôme, la cause, la correction.
+Symptome : dans `concurrence.php` sans verrou, deux reservations `CONFIRMEE` etaient enregistrees sur le meme bungalow et le meme creneau.
+Cause : la verification de disponibilite et l'insertion etaient deux operations separees ; les deux connexions lisaient « libre » avant que l'une ait insere.
+Correction : `Reservation::reserver()` ouvre `BEGIN IMMEDIATE` avant la verification et ne relache le verrou qu'au `COMMIT` (ou `ROLLBACK`), ce qui rend le controle et l'insertion atomiques.
+Verification : `php concurrence.php` montre 2 reservations sans verrou, puis 1 seule avec la methode protegee.
+
