@@ -11,6 +11,8 @@ final class Devis
     {
     }
 
+
+
     public function pourcentageLongueDuree(int $nuits): int
     {
         if ($nuits >= 14) {
@@ -73,7 +75,22 @@ final class Devis
     {
         return intdiv($sousTotal * $pourcentage + 50, 100);
     }
+
+    public function taxeSejour(int $adultes, int $nuits): int
+    {
+        return 2000 * $adultes * min($nuits, 7);
+    }
     
+    public function acompte(int $net, string $arrivee, string $aujourdhui): int
+    {
+        if (Dates::ecartJours($aujourdhui, $arrivee) < 7) {
+            return $net;
+        }
+
+        $montant = intdiv($net * 30 + 99999, 100000) * 1000;
+
+        return min($montant, $net);
+    }
 
 
 }
