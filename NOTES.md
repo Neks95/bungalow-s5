@@ -1,19 +1,20 @@
 # Notes du binôme
 
-**Binôme :** Prénom NOM (A) et Prénom NOM (B)
-**Groupe / classe :**
+**Binôme :** RAHAINGOSON Ambina Tsiky Hasimbola  (A) et RAKOTOMANGA Nekena(B)
+**Groupe / classe :P18 B**
 
 ## Répartition du travail
 
 | Niveau | Personne A | Personne B |
 |---|---|---|
-| 1 | | |
+| 1 |R1,R3,R4|R2|
 | 2 | | |
 | 3 | | |
 
 ## Architecture choisie
 
 Classes créées dans `src/` et rôle de chacune (une ligne par classe).
+Classe Disponibilite pour gerer la disponibilite sur [arrive;depart[ , fermeture en une seule requete 
 
 ## Cas limites repérés (au moins 5)
 
