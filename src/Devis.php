@@ -12,6 +12,45 @@ final class Devis
     }
 
 
+     public function calculer(
+        int $prixBase,
+        string $arrivee,
+        string $depart,
+        int $adultes,
+        int $enfants,
+        string $email,
+        string $aujourdhui
+    ): array {
+        $detail = Tarifs::detailNuits($arrivee, $depart, $prixBase);
+        $nuits = count($detail);
+        $sousTotal = array_sum(array_column($detail, 1));
+        $nuitsListe = array_column($detail, 0);
+
+        $pctLongueDuree = $this->pourcentageLongueDuree($nuits);
+        $pctFidelite = $this->pourcentageFidelite($email, $aujourdhui, $nuitsListe);
+        [$type, $pourcentage] = $this->choisirRemise($pctLongueDuree, $pctFidelite);
+
+        $remise = $this->montantRemise($sousTotal, $pourcentage);
+        $net = $sousTotal - $remise;
+        $taxe = $this->taxeSejour($adultes, $nuits);
+        $total = $net + $taxe;
+        $acompte = $this->acompte($net, $arrivee, $aujourdhui);
+
+        return [
+            'nuits' => $nuits,
+            'sous_total' => $sousTotal,
+            'remise_type' => $type,
+            'remise_pourcentage' => $pourcentage,
+            'remise' => $remise,
+            'net' => $net,
+            'taxe' => $taxe,
+            'total' => $total,
+            'acompte' => $acompte,
+            'detail' => $detail,
+        ];
+    }
+
+
 
     public function pourcentageLongueDuree(int $nuits): int
     {

@@ -14,7 +14,7 @@
 |4|18/12 13h36|2|fonction qui donne le pourcentage de remise selon ses nombres de sejour termines|4e0016f | |
 |5|18/12  13h44 |2| fonction qui retourne la remise la plus grande , 0 si aucune remise |05812e3||
 |6|18/12 13h47|2|petite fonction qui applique la remise a un sous-total avec l'arrondissement|28e5dd5||
-|7|18/12
+|7|18/12 14h02 | 2 | fonction qui calcul le taxe selon le nbr d'enfant et adulte et calcul de l'acompte arrondi | 20c31a2||
 
 
 
