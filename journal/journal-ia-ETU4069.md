@@ -20,8 +20,8 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 |---|---|---|---|---|---|---|---|
 | 0 | *(exemple)* 11h10 | Assistant X, modèle Y | Condition de chevauchement de deux périodes | Modifiée | `<=` remplacé par `<` après le tableau à la main | Tableau de l'énoncé : 4 cas sur 4 | `a1b2c3d` |
 | 1 | 11:30 | opencode , Big Pickle | aide moi a faire les verifications suivantes(je lui ai donne les contextes R1,R3,R4) | modifiee | la verification du nombre d'adulte etait dans la methode de verification de la duree du sejour, je l'ai mis avec la methode de verificationd de la capacite| jeu d'essai precise dans journal-ETU et relecture + modification de code|d3c07aa|
-| 2 | 13:20 | opencode, DeepSeek | comment extraire le jour et le mois dans la date |gardeee | | | 8a9e5a6 |
-| 3 | | | | | | | |
+| 2 | 13:20 | opencode, DeepSeek | comment extraire le jour et le mois dans la date |gardeee | | relecture | 8a9e5a6 |
+| 3 | 13:45 | opencode, DeepSeek | comment savoir qu'un jour est compris dans le weekend| gardee | | relecture | |
 
 ## Bilan personnel (trois à cinq lignes)
 
