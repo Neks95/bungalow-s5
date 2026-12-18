@@ -38,6 +38,25 @@ final class Devis
         return (int) $requete->fetchColumn();
     }
 
+     public function pourcentageFidelite(string $email, string $aujourdhui, array $nuits): int
+    {
+        foreach ($nuits as $nuit) {
+            if (Tarifs::estHauteSaison($nuit)) {
+                return 0;
+            }
+        }
+
+        $termines = $this->nombreSejoursTermines($email, $aujourdhui);
+        if ($termines >= 5) {
+            return 8;
+        }
+        if ($termines >= 2) {
+            return 5;
+        }
+
+        return 0;
+    }
+
     
 
 
