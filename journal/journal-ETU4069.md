@@ -26,6 +26,8 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 6 |18/12/2026 14:05 | 2 | informer la duree minimale du sejour selon le cas et caluculer le prix de chaque nuit dans un sejour| 82bd8de | | |
 | 7 |18/12/2026 15:23 | 3 | calcul du prix de penalite selon le jour d'annulation et la periode| 18c7b84 | | |
 | 8 |18/12/2026 15:43 | 3 | ajout de la methode qui applique les annulations| ef18bb84 | | |
+|9|18/12 16h34 | bonus | creation du trigger + insert| | |
+
 
 
 ## Relectures croisées
