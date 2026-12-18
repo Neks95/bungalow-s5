@@ -1,10 +1,14 @@
 <?php
+
 declare(strict_types=1);
 
 // Lancer : php -S localhost:8000 -t public   (depuis le dossier du projet)
 require __DIR__ . '/../vendor/autoload.php';
 
 use Bungalows\Base;
+use Bungalows\ServiceDevis;
+use Bungalows\Annulation;
+use Bungalows\Reservation;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
@@ -50,11 +54,64 @@ function jourDuFormulaire(): string
     return $jour !== '' ? $jour : date('Y-m-d');
 }
 
-Flight::route('GET /', fn () => page());
+Flight::route('GET /', fn() => page());
 
 // À AJOUTER PAR VOUS (voir tp-etudiant.md) :
 //   POST /devis          calcule et affiche le devis, ou les refus
 //   POST /reserver       enregistre la réservation
 //   POST /annuler/@id    annule une réservation
+Flight::route('POST /devis', function (): void {
+    $saisie = demande();
+    $jour = jourDuFormulaire();
+    $db = Base::ouvrir();
 
+    page([
+        'saisie' => $saisie,
+        'resultat' => (new ServiceDevis($db))->traiter($saisie, $jour),
+    ]);
+});
+
+Flight::route('POST /annuler/@id', function ($id): void {
+    $jour = jourDuFormulaire();
+    $resultat = (new Annulation(Base::ouvrir()))->annuler((int) $id, $jour);
+
+    if ($resultat['ok']) {
+        page([
+            'message' => [
+                'type' => 'ok',
+                'texte' => "Réservation n° {$resultat['id']} annulée : pénalité "
+                    . number_format($resultat['penalite'], 0, ',', ' ') . ' Ar, remboursement '
+                    . number_format($resultat['remboursement'], 0, ',', ' ') . ' Ar.',
+            ],
+        ]);
+    } else {
+        page([
+            'message' => ['type' => 'erreur', 'texte' => $resultat['erreur']],
+        ]);
+    }
+});
+Flight::route('POST /reserver', function (): void {
+    $saisie = demande();
+    $jour   = jourDuFormulaire();
+    $resultat = (new Reservation(Base::ouvrir()))->reserver($saisie, $jour);
+
+    if ($resultat['ok']) {
+        page([
+            'saisie' => $saisie,
+            'message' => ['type' => 'ok', 'texte' => "Réservation n° {$resultat['id']} enregistrée. Acompte versé : "
+                . number_format($resultat['devis']['acompte'], 0, ',', ' ') . ' Ar.'],
+        ]);
+    } else {
+        page([
+            'saisie' => $saisie,
+            'resultat' => [
+                'erreurs' => $resultat['erreurs'],
+                'lignes' => [],
+                'detail' => [],
+                'reservable' => false,
+            ],
+            'message' => ['type' => 'erreur', 'texte' => 'Réservation refusée.'],
+        ]);
+    }
+});
 Flight::start();
