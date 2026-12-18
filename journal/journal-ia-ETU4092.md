@@ -11,7 +11,8 @@
 | 1 | 11h30 | OpenCode mode plan , deepseek V4.1 flash fast | Donne moi la classe Disponibilite avec les methodes (j'ai donne les signatures et le schema.sql) | gardee | rien | jeu d'essai sur les donnees deja en base via un fichier.php a la racine | `e2b4391` |
 | 2 | 14h00 | chat gpt , GPT 5.2 | Explique moi le principe d'arrondissement au millieme et 0.5 vers le haut , comment appliquer a mes fonctions ? | gardee |aucun | | `20c31a2`|
 | 3 | 14h07 | OpenCode mode plan , deepseek V4.1 flash fast | Genere moi la fonction qui va calculer devis en appelant tous les fonctions que j'ai fait + explication du code ligne par ligne| gardee | aucun || `ee6fa79`|
- 4 |  | OpenCode mode plan , deepseek V4.1 flash fast | Genere moi un fichier .php pour tester rapidement qui se base sur la base actuelle avec des changements sous transactions |  | | | |
+| 4 | 14h21 | OpenCode mode plan , deepseek V4.1 flash fast | Genere moi un fichier `verif-devis.php` temporaire pour tester rapidement dans le terminal qui se base sur la base actuelle avec des changements sous transactions | | | | |
+
 
 ## Bilan personnel
 
